@@ -21,6 +21,3 @@ clean:
 
 fmt $path=".":
     nix fmt --offline --no-write-lock-file --no-net -- $path
-
-updatekeys: && (fmt "secrets")
-    sops updatekeys secrets/*

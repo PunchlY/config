@@ -6,7 +6,7 @@
   den.default.nixos = _: {
     imports = [inputs.sops-nix.nixosModules.sops];
 
-    sops.defaultSopsFile = "${inputs.self}/secrets/secrets.yaml";
+    sops.defaultSopsFile = ./secrets.yaml;
   };
 
   den.aspects.develop.homeManager = {pkgs, ...}: {

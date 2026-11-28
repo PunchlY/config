@@ -13,11 +13,7 @@ in {
     ];
   };
 
-  den.default.nixos = {
-    config,
-    lib,
-    ...
-  }: {
+  den.default.nixos = {lib, ...}: {
     nix.settings = {
       experimental-features = nixConfig.experimental-features or [];
       accept-flake-config = true;
@@ -32,14 +28,5 @@ in {
       inputs
       |> lib.filterAttrs (_: lib.isType "flake")
       |> lib.mapAttrs (_: flake: {inherit flake;});
-
-    sops.secrets."nix-access-tokens.conf" = {
-      group = "wheel";
-      mode = "0440";
-    };
-
-    nix.extraOptions = ''
-      !include ${config.sops.secrets."nix-access-tokens.conf".path}
-    '';
   };
 }
