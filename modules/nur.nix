@@ -24,12 +24,12 @@
   };
 
   flake-file.nixConfig = {
-    substituters = [
+    extra-substituters = [
       "https://nix-community.cachix.org"
       "https://nyx-cache.chaotic.cx/"
       "https://ccicnce113424.cachix.org"
     ];
-    trusted-public-keys = [
+    extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
       "ccicnce113424.cachix.org-1:OWV4fSkx7o7TinVCSD98zPG8udShCIjhyaAdOIRNetw="
@@ -48,6 +48,7 @@
       inputs.chaotic.nixosModules.default
       inputs.ccicnce113424-nix-packages.nixosModules.modules
     ];
+    chaotic.nyx.cache.enable = false;
   };
 
   den.lib.mkOverlay = flake:
