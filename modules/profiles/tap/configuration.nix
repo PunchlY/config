@@ -1,5 +1,5 @@
 {den, ...}: {
-  den.hosts.x86_64-linux.tap.users.punchly = {};
+  den.hosts.x86_64-linux.tap = {};
 
   den.aspects.tap.includes = [
     den.aspects.gaming

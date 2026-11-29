@@ -10,21 +10,20 @@
     };
   };
 
-  den.schema.host.includes = [
-    ({host}:
-      den.batteries.forward {
-        each = [host];
-        fromClass = _: "nixvim";
-        intoClass = {class, ...}: class;
-        intoPath = _: ["programs" "nixvim"];
-      })
+  den.aspects.develop.includes = [
+    (den.lib.policy.mkPolicy "nixvim-to-host" ({host, ...}:
+      den.lib.policy.route {
+        fromClass = "nixvim";
+        intoClass = host.class;
+        intoPath = ["programs" "nixvim"];
+        guard = {options, ...}: options ? programs.nixvim;
+        reinstantiate = true;
+      }))
   ];
 
-  den.default.nixos = _: {
-    imports = [inputs.nixvim.nixosModules.default];
-  };
-
   den.aspects.develop.nixos = _: {
+    imports = [inputs.nixvim.nixosModules.default];
+
     programs.nixvim = {
       enable = true;
       defaultEditor = true;

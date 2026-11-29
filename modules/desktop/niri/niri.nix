@@ -11,7 +11,6 @@
     den.aspects.desktop.foot
     den.aspects.desktop.fuzzel
     den.aspects.desktop.mako
-    (den.aspects.gaming.desktop "niri-uwsm")
   ];
 
   den.aspects.desktop.niri.nixos = {pkgs, ...}: {

@@ -1,14 +1,14 @@
 {den, ...}: {
-  den.aspects.owner.user = {
-    uid = 1000;
+  den.schema.host.users.punchly = {
+    owner = true;
   };
 
   den.aspects.punchly.includes = [
     den.batteries.primary-user
-    den.aspects.owner
   ];
 
   den.aspects.punchly.user = _: {
+    uid = 1000;
     description = "PunchlY";
     extraGroups = [
       "audio"

@@ -1,7 +1,6 @@
 {
   inputs,
   den,
-  lib,
   ...
 }: {
   flake-file.inputs = {
@@ -9,14 +8,13 @@
   };
 
   den.schema.host.includes = [
-    ({host}:
-      den.batteries.forward {
-        each = [host];
-        fromClass = _: "stylix";
-        intoClass = {class, ...}: class;
-        intoPath = _: ["stylix"];
-        adaptArgs = lib.id;
-      })
+    (den.lib.policy.mkPolicy "lib-to-host" ({host, ...}:
+      den.lib.policy.route {
+        fromClass = "stylix";
+        intoClass = host.class;
+        intoPath = ["stylix"];
+        guard = {options, ...}: options ? stylix;
+      }))
   ];
 
   den.default.nixos = _: {

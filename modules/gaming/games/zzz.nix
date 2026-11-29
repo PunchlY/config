@@ -3,15 +3,11 @@
     programs.sleepy-launcher.enable = true;
   };
 
-  den.aspects.gaming.zzz.steamConfig = {
-    osConfig,
-    pkgs,
-    ...
-  }: {
+  den.aspects.gaming.zzz.steamConfig = {pkgs, ...}: {
     nonSteamApps."Zenless Zone Zero" = {
       desktopEntry.enable = false;
 
-      target = osConfig.programs.sleepy-launcher.package;
+      target = pkgs.sleepy-launcher;
 
       artwork = {
         cover = pkgs.fetchurl {

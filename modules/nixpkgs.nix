@@ -1,7 +1,6 @@
 {
   inputs,
   den,
-  lib,
   ...
 }: {
   imports = [inputs.flake-file.flakeModules.auto-follow];
@@ -21,14 +20,12 @@
   };
 
   den.schema.host.includes = [
-    ({host}:
-      den.batteries.forward {
-        each = [host];
-        fromClass = _: "nixpkgs";
-        intoClass = {class, ...}: class;
-        intoPath = _: ["nixpkgs"];
-        adaptArgs = lib.id;
-      })
+    (den.lib.policy.mkPolicy "lib-to-host" ({host, ...}:
+      den.lib.policy.route {
+        fromClass = "nixpkgs";
+        intoClass = host.class;
+        intoPath = ["nixpkgs"];
+      }))
   ];
 
   den.schema.flake-system.includes = [

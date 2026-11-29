@@ -1,7 +1,6 @@
 {
   inputs,
   den,
-  lib,
   ...
 }: {
   imports = [
@@ -17,26 +16,24 @@
   };
 
   den.schema.host.includes = [
-    ({host}:
-      den.batteries.forward {
-        each = [host];
-        fromClass = _: "lib";
-        intoClass = {class, ...}: class;
-        intoPath = _: ["lib"];
-        adaptArgs = lib.id;
-      })
+    (den.lib.policy.mkPolicy "lib-to-host" ({host, ...}:
+      den.lib.policy.route {
+        fromClass = "lib";
+        intoClass = host.class;
+        intoPath = ["lib"];
+        guard = {options, ...}: options ? lib;
+      }))
   ];
 
   den.schema.user.classes = ["user" "homeManager"];
   den.schema.user.includes = [
-    ({user}:
-      den.batteries.forward {
-        each = [user];
-        fromClass = _: "lib";
-        intoClass = _: "homeManager";
-        intoPath = _: ["lib"];
-        adaptArgs = lib.id;
-      })
+    (den.lib.policy.mkPolicy "lib-to-hm" (_:
+      den.lib.policy.route {
+        fromClass = "lib";
+        intoClass = "homeManager";
+        intoPath = ["lib"];
+        guard = {options, ...}: options ? lib;
+      }))
   ];
 
   den.default.includes = [

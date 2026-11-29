@@ -1,9 +1,5 @@
-{den, ...}: {
-  den.hosts.x86_64-linux.hass.users.punchly = {};
-
-  den.aspects.hass.includes = [
-    (den.batteries.tty-autologin "punchly")
-  ];
+{
+  den.hosts.x86_64-linux.hass = {};
 
   den.aspects.hass.nixos = {
     config,

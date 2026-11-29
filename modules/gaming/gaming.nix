@@ -20,35 +20,34 @@
     extra-trusted-public-keys = ["ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI="];
   };
 
-  den.schema.user.includes = [
-    ({user}:
-      den.batteries.forward {
-        each = [user];
-        fromClass = _: "steamConfig";
-        intoClass = _: "homeManager";
-        intoPath = _: ["programs" "steam" "config"];
-        adaptArgs = lib.id;
-      })
-  ];
-
-  den.default.nixos = _: {
-    imports = [
-      "${inputs.aagl}/module"
-      inputs.chaotic.vendored.jovian.nixosModules.default
-    ];
-  };
-
-  den.default.homeManager = _: {
-    imports = [inputs.steam-config-nix.homeModules.default];
-  };
-
   den.aspects.gaming.includes = [
     den.aspects.plymouth
+    (den.lib.policy.mkPolicy "steamos-user" ({user, ...}:
+      lib.optional user.owner (
+        den.lib.policy.provide {
+          class = "nixos";
+          module = _: {
+            jovian.steam.user = user.userName;
+          };
+        }
+      )))
+    (den.lib.policy.mkPolicy "steamos-desktop" ({desktop, ...}:
+      den.lib.policy.provide {
+        class = "nixos";
+        module = _: {
+          jovian.steam.desktopSession = desktop;
+        };
+      }))
+    (den.lib.policy.mkPolicy "steam-config-to-hm" ({user, ...}:
+      lib.optional (builtins.elem "homeManager" user.classes) (
+        den.lib.policy.route {
+          fromClass = "steamConfig";
+          intoClass = "homeManager";
+          intoPath = ["programs" "steam" "config"];
+          guard = {options, ...}: options ? programs.steam.config;
+        }
+      )))
   ];
-
-  den.aspects.owner.provides.to-hosts.nixos = {user, ...}: {
-    jovian.steam.user = user.userName;
-  };
 
   den.aspects.gaming.nixpkgs = _: {
     overlays = [
@@ -57,6 +56,11 @@
   };
 
   den.aspects.gaming.nixos = {lib, ...}: {
+    imports = [
+      "${inputs.aagl}/module"
+      inputs.chaotic.vendored.jovian.nixosModules.default
+    ];
+
     networking.mihoyo-telemetry.block = true;
 
     jovian.steam = {
@@ -68,6 +72,8 @@
   };
 
   den.aspects.gaming.homeManager = {lib, ...}: {
+    imports = [inputs.steam-config-nix.homeModules.default];
+
     programs.steam.config.enable = true;
 
     xdg.desktopEntries.switch-to-game-mode = {
