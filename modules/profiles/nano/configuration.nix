@@ -68,12 +68,10 @@
     programs.appimage.enable = true;
   };
 
-  den.aspects."punchly@nano".homeManager = {pkgs, ...}: {
+  den.aspects.nano.homeManager = {pkgs, ...}: {
     programs.niri.settings = {
       outputs."eDP-1".scale = 1.5;
     };
-
-    programs.cava.enable = true;
 
     programs.impala.enable = true;
 
@@ -92,16 +90,8 @@
     home.packages = builtins.attrValues {
       inherit
         (pkgs)
-        terminal-toys
-        terminal-colors
-        terminal-typeracer
-        era
-        # feed reader
-        bulletty
-        # An ncurses spreadsheet program for terminal
         sc-im
         pari
-        wiremix
         kazumi
         scrcpy
         telegram-desktop
