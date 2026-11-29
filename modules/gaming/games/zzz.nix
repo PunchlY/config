@@ -3,7 +3,7 @@
     programs.sleepy-launcher.enable = true;
   };
 
-  den.aspects.gaming.shattered-pixel-dungeon.steamConfig = {
+  den.aspects.gaming.zzz.steamConfig = {
     osConfig,
     pkgs,
     ...
