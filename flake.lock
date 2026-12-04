@@ -160,16 +160,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795248302,
-        "narHash": "sha256-NMIwvd7TIuzszAlGXeMBOQBiYc4B3vS59eOKXtn+Rmg=",
-        "owner": "pharra",
-        "repo": "droidloom-flake",
-        "rev": "f309dd9d600d6fdb4327c1c6a5c6ad1e8e503f42",
+        "lastModified": 1796380720,
+        "narHash": "sha256-b02TpE7jLDzOYqEZKW0IZ137ggrL2/yneZdIjHVloi4=",
+        "owner": "denialwm",
+        "repo": "droidloom",
+        "rev": "e9ffe72d0e2ea912190adac241c4832cd8ddbeb6",
         "type": "github"
       },
       "original": {
-        "owner": "pharra",
-        "repo": "droidloom-flake",
+        "owner": "denialwm",
+        "ref": "nixos",
+        "repo": "droidloom",
         "type": "github"
       }
     },

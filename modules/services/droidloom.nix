@@ -1,31 +1,16 @@
-{
-  inputs,
-  den,
-  lib,
-  ...
-}: {
+{inputs, ...}: {
   flake-file.inputs = {
-    droidloom.url = "github:pharra/droidloom-flake";
+    droidloom.url = "github:denialwm/droidloom/nixos";
   };
-
-  den.aspects.services.droidloom.includes = [
-    (den.lib.policy.mkPolicy "droidloom-user" ({user, ...}:
-      lib.optional user.owner (
-        den.lib.policy.provide {
-          class = "nixos";
-          module = _: {
-            services.droidloom.user = user.userName;
-          };
-        }
-      )))
-  ];
 
   den.aspects.services.droidloom.nixos = _: {
     imports = [inputs.droidloom.nixosModules.default];
-    services.droidloom = {
+
+    programs.droidloom.enable = true;
+
+    security.polkit = {
       enable = true;
-      manageSubIds = true;
-      autoStart = false;
+      enablePkexecWrapper = true;
     };
   };
 }

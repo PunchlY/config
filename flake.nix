@@ -49,7 +49,7 @@
       url = "github:denful/den";
     };
     droidloom = {
-      url = "github:pharra/droidloom-flake";
+      url = "github:denialwm/droidloom/nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-file = {
