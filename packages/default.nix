@@ -60,8 +60,6 @@
 
       waydroid-launcher = final.callPackage ./waydroid-launcher/package.nix {};
 
-      wayllpaper = final.callPackage ./wayllpaper.nix {};
-
       wleird = final.callPackage ./wleird.nix {};
     };
   };
