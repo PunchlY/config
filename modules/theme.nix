@@ -8,7 +8,7 @@
   };
 
   den.schema.host.includes = [
-    (den.lib.policy.mkPolicy "lib-to-host" ({host, ...}:
+    (den.lib.policy.mkPolicy "stylix-to-host" ({host, ...}:
       den.lib.policy.route {
         fromClass = "stylix";
         intoClass = host.class;

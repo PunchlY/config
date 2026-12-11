@@ -20,7 +20,7 @@
   };
 
   den.schema.host.includes = [
-    (den.lib.policy.mkPolicy "lib-to-host" ({host, ...}:
+    (den.lib.policy.mkPolicy "nixpkgs-to-host" ({host, ...}:
       den.lib.policy.route {
         fromClass = "nixpkgs";
         intoClass = host.class;
