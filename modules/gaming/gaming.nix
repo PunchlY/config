@@ -63,6 +63,8 @@
 
     networking.mihoyo-telemetry.block = true;
 
+    aagl.enableNixpkgsReleaseBranchCheck = false;
+
     jovian.steam = {
       enable = true;
       autoStart = true;
