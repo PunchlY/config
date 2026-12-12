@@ -160,11 +160,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796865698,
-        "narHash": "sha256-4UUyaGoYYPrCeFFMjtkbdUqDnfS7ougA9hW6cBOMw7s=",
+        "lastModified": 1797089196,
+        "narHash": "sha256-mbpw1I8sH6AkhEtK4Y7kY3HwNUYo4eRKk2HGFsEpMcg=",
         "owner": "denialwm",
         "repo": "droidloom",
-        "rev": "fe43f2d28e834821417b2ad1f9d8c97db782df52",
+        "rev": "7d050df5d75d6813bbfe14c824d9d79bfc349f6d",
         "type": "github"
       },
       "original": {
