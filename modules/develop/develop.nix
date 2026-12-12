@@ -7,11 +7,7 @@
     environment.pathsToLink = ["/share/bash-completion"];
   };
 
-  den.aspects.develop.homeManager = {
-    config,
-    pkgs,
-    ...
-  }: {
+  den.aspects.develop.homeManager = {pkgs, ...}: {
     home.packages = builtins.attrValues {
       inherit
         (pkgs)
@@ -43,6 +39,9 @@
 
       cls = "clear";
     };
+    programs.carapace.specs = {
+      mx.run = ["chmod" "a+x"];
+    };
 
     programs.bash = {
       enable = true;
@@ -67,20 +66,6 @@
     programs.bat.enable = true;
 
     programs.bottom.enable = true;
-
-    programs.carapace = {
-      enable = true;
-      extraPackages = [
-        config.programs.zsh.package
-        config.programs.fish.package
-        config.programs.bash.package
-        pkgs.inshellisense
-      ];
-      environment = {
-        CARAPACE_BRIDGES = "zsh,fish,bash,inshellisense";
-        CARAPACE_MATCH = 1;
-      };
-    };
 
     programs.eza = {
       enable = true;

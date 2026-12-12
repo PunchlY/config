@@ -36,6 +36,10 @@
     };
   };
 
+  den.aspects.develop.homeManager = _: {
+    programs.carapace.specs.n.run = ["nvim"];
+  };
+
   den.aspects.develop.nixvim = _: {
     globals = {
       mapleader = " ";
