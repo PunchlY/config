@@ -36,14 +36,7 @@
     };
   in {
     environment.systemPackages = [
-      (pkgs.google-chrome.override {
-        commandLineArgs = [
-          "--disable-features=${lib.strings.concatMapStrings (x: x + ",") [
-            "OptimizationGuideOnDeviceModel"
-            "PromptAPIForGeminiNano"
-          ]}"
-        ];
-      })
+      pkgs.google-chrome
     ];
 
     programs.chromium = {
