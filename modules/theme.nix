@@ -23,7 +23,7 @@
     stylix.enable = true;
 
     fonts = {
-      enableDefaultPackages = false;
+      # enableDefaultPackages = false;
       fontDir.enable = true;
     };
 
