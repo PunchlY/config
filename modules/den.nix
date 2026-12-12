@@ -2,7 +2,9 @@
   inputs,
   den,
   ...
-}: {
+}: let
+  lock = builtins.fromJSON (builtins.readFile "${inputs.den}/templates/ci/flake.lock");
+in {
   imports = [
     inputs.flake-file.flakeModules.dendritic
     inputs.den.flakeModules.dendritic
@@ -13,6 +15,10 @@
     den.url = "github:denful/den";
 
     home-manager.url = "github:nix-community/home-manager";
+
+    # https://github.com/denful/den/issues/808
+    gen.url = "github:sini/gen/${lock.nodes.gen.locked.rev}";
+    nix-effects.url = "github:denful/nix-effects/${lock.nodes.nix-effects.locked.rev}";
   };
 
   den.schema.host.includes = [

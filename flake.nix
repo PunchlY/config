@@ -57,6 +57,10 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    gen = {
+      url = "github:sini/gen/e2c019d1263c5fb031f6ad8a9123f1afdef720cc";
+      inputs.import-tree.follows = "import-tree";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -67,6 +71,16 @@
     niri = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-effects = {
+      url = "github:denful/nix-effects/c3c68a45deb892d028711eeff8b80937e30a90dd";
+      inputs = {
+        nix-unit.inputs = {
+          flake-parts.follows = "flake-parts";
+          treefmt-nix.follows = "treefmt-nix";
+        };
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
