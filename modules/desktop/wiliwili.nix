@@ -22,7 +22,9 @@
     nonSteamApps."WiliWili" = {
       desktopEntry.enable = false;
 
-      target = pkgs.wiliwili;
+      target = "${pkgs.execline}/bin/exec";
+      args = ["wiliwili"];
+      startIn = null;
 
       artwork = {
         cover = pkgs.fetchurl {

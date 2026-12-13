@@ -25,7 +25,9 @@
     nonSteamApps."RetroArch" = {
       desktopEntry.enable = false;
 
-      target = "retroarch";
+      target = "${pkgs.execline}/bin/exec";
+      args = ["retroarch"];
+      startIn = null;
 
       artwork = {
         cover = pkgs.fetchurl {

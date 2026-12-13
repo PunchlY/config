@@ -7,7 +7,9 @@
     nonSteamApps."Shattered Pixel Dungeon" = {
       desktopEntry.enable = false;
 
-      target = pkgs.shattered-pixel-dungeon;
+      target = "${pkgs.execline}/bin/exec";
+      args = ["shattered-pixel-dungeon"];
+      startIn = null;
 
       artwork = {
         cover = pkgs.fetchurl {

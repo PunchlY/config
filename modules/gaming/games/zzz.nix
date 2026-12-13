@@ -7,7 +7,9 @@
     nonSteamApps."Zenless Zone Zero" = {
       desktopEntry.enable = false;
 
-      target = pkgs.sleepy-launcher;
+      target = "${pkgs.execline}/bin/exec";
+      args = ["sleepy-launcher"];
+      startIn = null;
 
       artwork = {
         cover = pkgs.fetchurl {

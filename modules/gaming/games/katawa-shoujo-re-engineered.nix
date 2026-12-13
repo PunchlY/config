@@ -7,7 +7,9 @@
     nonSteamApps."Katawa Shoujo: Re-Engineered" = {
       desktopEntry.enable = false;
 
-      target = pkgs.katawa-shoujo-re-engineered;
+      target = "${pkgs.execline}/bin/exec";
+      args = ["katawa-shoujo-re-engineered"];
+      startIn = null;
 
       artwork = {
         cover = "${pkgs.katawa-shoujo-re-engineered}/share/kataswa-shoujo-re-engineered/game/presplash_background.png";

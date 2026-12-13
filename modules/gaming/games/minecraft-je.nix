@@ -15,15 +15,13 @@
     };
   };
 
-  den.aspects.gaming.minecraft-je.steamConfig = {
-    config,
-    pkgs,
-    ...
-  }: {
+  den.aspects.gaming.minecraft-je.steamConfig = {pkgs, ...}: {
     nonSteamApps."Minecraft: Java Edition" = {
       desktopEntry.enable = false;
 
-      target = config.programs.prismlauncher.package;
+      target = "${pkgs.execline}/bin/exec";
+      args = ["prismlauncher"];
+      startIn = null;
 
       artwork = {
         cover = pkgs.fetchurl {

@@ -7,7 +7,9 @@
     nonSteamApps."Celeste 64: Fragments of the Mountain" = {
       desktopEntry.enable = false;
 
-      target = pkgs.celeste64;
+      target = "${pkgs.execline}/bin/exec";
+      args = ["Celeste64"];
+      startIn = null;
 
       artwork = {
         cover = pkgs.fetchurl {
