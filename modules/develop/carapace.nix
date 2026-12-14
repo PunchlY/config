@@ -43,6 +43,7 @@
       environment = {
         CARAPACE_BRIDGES = "zsh,fish,bash,inshellisense";
         CARAPACE_MATCH = 1;
+        CARAPACE_EXCLUDES = "nix";
       };
     };
   };
