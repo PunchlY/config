@@ -64,10 +64,10 @@ in {
       "/share/xdg-desktop-portal"
     ];
 
-    system.stateVersion = "26.11";
+    system.stateVersion = "27.05";
   };
 
   den.default.homeManager = _: {
-    home.stateVersion = "26.11";
+    home.stateVersion = "27.05";
   };
 }
