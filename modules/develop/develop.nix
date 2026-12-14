@@ -24,8 +24,8 @@
         exiftool
         android-tools
         xdg-user-dirs
-        screen
         gdu
+        zmx
         ;
 
       man-pages = pkgs.nur.repos.moraxyc.man-pages-zh;
@@ -49,6 +49,10 @@
       historyControl = ["ignoredups"];
       initExtra = ''
         PS1='\[\e[?7l\e[30m\e[46m\] '$(. /etc/os-release;printf "%s" "$NAME")' \[\e[44m\] \u@\h:\w \[\e[0m\e[?7h\]\n\$ '
+
+        if [[ -n $ZMX_SESSION ]]; then
+          PS1="\[\e[?7l\e[30m\e[45m\] $ZMX_SESSION \[\e[0m\e[?7h\]$PS1"
+        fi
       '';
     };
 
