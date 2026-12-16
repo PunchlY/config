@@ -41,15 +41,6 @@
   den.aspects.gaming.steamos.includes = [
     den.aspects.gaming.steam
     den.aspects.plymouth
-    (den.lib.policy.mkPolicy "steamos-user" ({user, ...}:
-      lib.optional user.owner (
-        den.lib.policy.provide {
-          class = "nixos";
-          module = _: {
-            jovian.steam.user = user.userName;
-          };
-        }
-      )))
     (den.lib.policy.mkPolicy "steamos-desktop" ({desktop, ...}:
       den.lib.policy.provide {
         class = "nixos";
@@ -58,6 +49,10 @@
         };
       }))
   ];
+
+  den.aspects.gaming.steamos.provides.owner.nixos = {user, ...}: {
+    jovian.steam.user = user.userName;
+  };
 
   den.aspects.gaming.steamos.nixos = {lib, ...}: {
     jovian.steam = {
@@ -75,25 +70,9 @@
     };
   };
 
-  den.aspects.gaming.steamos.decky.includes = [
-    (den.lib.policy.mkPolicy "decky-user" ({user, ...}:
-      lib.optionals user.owner [
-        (den.lib.policy.provide {
-          class = "nixos";
-          module = _: {
-            jovian.decky-loader = {
-              user = user.userName;
-            };
-          };
-        })
-        (den.lib.policy.provide {
-          class = "homeManager";
-          module = _: {
-            xdg.dataFile."Steam/.cef-enable-remote-debugging".text = "";
-          };
-        })
-      ]))
-  ];
+  den.aspects.gaming.steamos.decky.provides.owner.nixos = {user, ...}: {
+    jovian.decky-loader.user = user.userName;
+  };
 
   den.aspects.gaming.steamos.decky.nixos = _: {
     jovian.decky-loader.enable = true;

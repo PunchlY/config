@@ -1,20 +1,23 @@
 {den, ...}: {
-  den.schema.host.users.punchly = {
-    owner = true;
-  };
+  den.schema.host.users.owner.userName = "punchly";
 
-  den.aspects.punchly.includes = [
+  den.aspects.owner.includes = [
     den.batteries.primary-user
+    ({user}: den.aspects.${user.userName} or {})
   ];
 
-  den.aspects.punchly.user = _: {
+  den.aspects.owner.user = _: {
     uid = 1000;
-    description = "PunchlY";
     extraGroups = [
       "audio"
       "video"
       "input"
     ];
+  };
+
+  den.aspects.punchly.user = _: {
+    description = "PunchlY";
+
     initialHashedPassword = "$y$j9T$K/hxRPyR.lSbYJwU1kbEI.$Uk.bhCt/rESx.qWrrUhUKKJMitZpWjqJpA0.URGoKXB";
 
     openssh.authorizedKeys.keys = [
