@@ -74,4 +74,28 @@
       exec = "steamosctl switch-to-game-mode";
     };
   };
+
+  den.aspects.gaming.steamos.decky.includes = [
+    (den.lib.policy.mkPolicy "decky-user" ({user, ...}:
+      lib.optionals user.owner [
+        (den.lib.policy.provide {
+          class = "nixos";
+          module = _: {
+            jovian.decky-loader = {
+              user = user.userName;
+            };
+          };
+        })
+        (den.lib.policy.provide {
+          class = "homeManager";
+          module = _: {
+            xdg.dataFile."Steam/.cef-enable-remote-debugging".text = "";
+          };
+        })
+      ]))
+  ];
+
+  den.aspects.gaming.steamos.decky.nixos = _: {
+    jovian.decky-loader.enable = true;
+  };
 }
