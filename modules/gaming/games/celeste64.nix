@@ -7,7 +7,7 @@
     nonSteamApps."Celeste 64: Fragments of the Mountain" = {
       desktopEntry.enable = false;
 
-      target = "${pkgs.execline}/bin/exec";
+      target = "/usr/bin/env";
       args = ["Celeste64"];
       startIn = null;
 

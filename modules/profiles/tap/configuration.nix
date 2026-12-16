@@ -2,7 +2,7 @@
   den.hosts.x86_64-linux.tap = {};
 
   den.aspects.tap.includes = [
-    den.aspects.gaming
+    den.aspects.gaming.steamos
     den.aspects.gaming.balatro
     den.aspects.gaming.browndust2
     den.aspects.gaming.celeste64

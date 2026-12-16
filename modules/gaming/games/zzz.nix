@@ -1,4 +1,8 @@
-{
+{den, ...}: {
+  den.aspects.gaming.zzz.includes = [
+    den.aspects.gaming.aagl
+  ];
+
   den.aspects.gaming.zzz.nixos = _: {
     programs.sleepy-launcher.enable = true;
   };
@@ -7,7 +11,7 @@
     nonSteamApps."Zenless Zone Zero" = {
       desktopEntry.enable = false;
 
-      target = "${pkgs.execline}/bin/exec";
+      target = "/usr/bin/env";
       args = ["sleepy-launcher"];
       startIn = null;
 

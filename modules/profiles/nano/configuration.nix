@@ -12,7 +12,7 @@
     den.aspects.develop.distrobox
     den.aspects.develop.vscodium
 
-    den.aspects.gaming
+    den.aspects.gaming.steamos
     den.aspects.gaming.celeste64
     den.aspects.gaming.katawa-shoujo-re-engineered
     den.aspects.gaming.minecraft-je

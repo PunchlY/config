@@ -7,7 +7,7 @@
     nonSteamApps."Shattered Pixel Dungeon" = {
       desktopEntry.enable = false;
 
-      target = "${pkgs.execline}/bin/exec";
+      target = "/usr/bin/env";
       args = ["shattered-pixel-dungeon"];
       startIn = null;
 

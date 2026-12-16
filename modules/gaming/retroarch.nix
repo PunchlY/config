@@ -25,7 +25,7 @@
     nonSteamApps."RetroArch" = {
       desktopEntry.enable = false;
 
-      target = "${pkgs.execline}/bin/exec";
+      target = "/usr/bin/env";
       args = ["retroarch"];
       startIn = null;
 

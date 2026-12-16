@@ -1,4 +1,8 @@
-{
+{den, ...}: {
+  den.aspects.gaming.browndust2.includes = [
+    den.aspects.gaming.steam
+  ];
+
   den.aspects.gaming.browndust2.steamConfig = {pkgs, ...}: {
     nonSteamApps."Brown Dust 2" = {
       compatTool = pkgs.dwproton-bin;

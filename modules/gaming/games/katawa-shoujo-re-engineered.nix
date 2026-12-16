@@ -7,7 +7,7 @@
     nonSteamApps."Katawa Shoujo: Re-Engineered" = {
       desktopEntry.enable = false;
 
-      target = "${pkgs.execline}/bin/exec";
+      target = "/usr/bin/env";
       args = ["katawa-shoujo-re-engineered"];
       startIn = null;
 

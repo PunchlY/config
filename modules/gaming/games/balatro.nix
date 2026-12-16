@@ -1,5 +1,5 @@
 {den, ...}: {
-  den.aspects.gaming.includes = [
+  den.aspects.gaming.steam.includes = [
     den.aspects.gaming.balatro
   ];
 
